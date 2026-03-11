@@ -1,89 +1,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Account Login Demo</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR Wallet Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#8f95a6;
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+width:350px;
+padding:25px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-top:0;
+color:#1c2a4a;
+}
+
+label{
+font-size:14px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:15px;
+border:none;
+background:#f1f1f1;
+border-radius:5px;
+}
+
+.login-btn{
+width:100%;
+padding:12px;
+background:#f2bd00;
+border:none;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+.help{
+margin-top:15px;
+width:100%;
+padding:10px;
+background:#e8e8e8;
+border:none;
+border-radius:5px;
+}
+
+.success{
+display:none;
+text-align:center;
+}
+
+.success h2{
+color:green;
+}
+
+.counter{
+margin-top:20px;
+text-align:center;
+}
+
+</style>
 </head>
+
 <body>
-  <div class="page">
-    <div class="login-card" id="loginCard">
-      <div class="top-bar">
-        <div class="lang">🌐 English</div>
-      </div>
 
-      <h1>Account Login</h1>
+<div class="container" id="loginBox">
 
-      <div class="form-group">
-        <label>Phone Number</label>
-        <div class="input-box phone-box">
-          <div class="country-code">
-            <span class="flag">🇮🇳</span>
-            <span>+91</span>
-          </div>
-          <input type="text" id="phone" placeholder="Please enter your phone number." />
-        </div>
-      </div>
+<h2>Account Login</h2>
 
-      <div class="form-group">
-        <div class="label-row">
-          <label>Password</label>
-          <a href="#" class="forgot">Forgot Password?</a>
-        </div>
+<label>User Name</label>
+<input type="text" id="user" placeholder="Enter username">
 
-        <div class="input-box password-box">
-          <input type="password" id="password" placeholder="Please enter your login password." />
-          <button class="eye-btn" onclick="togglePassword()" type="button">👁</button>
-        </div>
-      </div>
+<label>Password</label>
+<input type="password" id="pass" placeholder="Enter password">
 
-      <button class="login-btn" onclick="showSuccess()">Log In</button>
+<button class="login-btn" onclick="login()">Log In</button>
 
-      <button class="help-btn" type="button">Help Center</button>
+<button class="help">Help Center</button>
 
-      <p class="register-text">
-        No Account? <a href="#">Register Now»</a>
-      </p>
+</div>
 
-      <div class="demo-message" id="demoMessage">
-        Demo UI only. No data is being saved or sent.
-      </div>
-    </div>
 
-    <div class="success-card" id="successCard">
-      <div class="success-icon">✔</div>
-      <h2>Order Successful</h2>
-      <p class="success-line">
-        Your order has been submitted successfully.
-      </p>
-      <p class="success-line highlight">
-        It will be credited to your account within 10 minutes.
-      </p>
+<div class="container success" id="successBox">
 
-      <div class="status-box">
-        <div class="status-row">
-          <span>Status</span>
-          <span class="green">Processing</span>
-        </div>
-        <div class="status-row">
-          <span>Estimated Time</span>
-          <span>10 Minutes</span>
-        </div>
-        <div class="status-row">
-          <span>Support</span>
-          <span>Help Center</span>
-        </div>
-      </div>
+<h2>✔ Order Successful</h2>
 
-      <div class="happy-note">
-        Thank you for your trust. Please wait a few minutes while we process your order.
-      </div>
+<p>Your order has been submitted successfully.</p>
 
-      <button class="back-btn" onclick="goBack()">Back to Login</button>
-    </div>
-  </div>
+<p style="color:#d89a00;font-weight:bold;">
+It will be credited to your account within 10 minutes
+</p>
 
-  <script src="script.js"></script>
+<button class="login-btn" onclick="back()">Back</button>
+
+</div>
+
+
+<div class="counter">
+
+<a href='https://www.counters-free.net/'>Counters-Free</a>
+
+<script type='text/javascript'
+src='https://www.freevisitorcounters.com/auth.php?id=2d421a601896e1d5924074dafc1c84cd2168ab3a'></script>
+
+<script type="text/javascript"
+src="https://www.freevisitorcounters.com/en/home/counter/1516260/t/6"></script>
+
+</div>
+
+
+<script>
+
+function login(){
+
+var u=document.getElementById("user").value;
+var p=document.getElementById("pass").value;
+
+if(u=="" || p==""){
+alert("Please enter username and password");
+return;
+}
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("successBox").style.display="block";
+
+}
+
+function back(){
+
+document.getElementById("successBox").style.display="none";
+document.getElementById("loginBox").style.display="block";
+
+}
+
+</script>
+
 </body>
 </html>
