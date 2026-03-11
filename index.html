@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Login Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="login-card" id="loginCard">
+      <div class="top-bar">
+        <div class="lang">🌐 English</div>
+      </div>
+
+      <h1>Account Login</h1>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <div class="input-box phone-box">
+          <div class="country-code">
+            <span class="flag">🇮🇳</span>
+            <span>+91</span>
+          </div>
+          <input type="text" id="phone" placeholder="Please enter your phone number." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label>Password</label>
+          <a href="#" class="forgot">Forgot Password?</a>
+        </div>
+
+        <div class="input-box password-box">
+          <input type="password" id="password" placeholder="Please enter your login password." />
+          <button class="eye-btn" onclick="togglePassword()" type="button">👁</button>
+        </div>
+      </div>
+
+      <button class="login-btn" onclick="showSuccess()">Log In</button>
+
+      <button class="help-btn" type="button">Help Center</button>
+
+      <p class="register-text">
+        No Account? <a href="#">Register Now»</a>
+      </p>
+
+      <div class="demo-message" id="demoMessage">
+        Demo UI only. No data is being saved or sent.
+      </div>
+    </div>
+
+    <div class="success-card" id="successCard">
+      <div class="success-icon">✔</div>
+      <h2>Order Successful</h2>
+      <p class="success-line">
+        Your order has been submitted successfully.
+      </p>
+      <p class="success-line highlight">
+        It will be credited to your account within 10 minutes.
+      </p>
+
+      <div class="status-box">
+        <div class="status-row">
+          <span>Status</span>
+          <span class="green">Processing</span>
+        </div>
+        <div class="status-row">
+          <span>Estimated Time</span>
+          <span>10 Minutes</span>
+        </div>
+        <div class="status-row">
+          <span>Support</span>
+          <span>Help Center</span>
+        </div>
+      </div>
+
+      <div class="happy-note">
+        Thank you for your trust. Please wait a few minutes while we process your order.
+      </div>
+
+      <button class="back-btn" onclick="goBack()">Back to Login</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
